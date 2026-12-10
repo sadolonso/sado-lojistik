@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SADO LOJİSTİK | Dijital Lojistik Platformu</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#061321;
+color:white;
+}
+header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:24px 6%;
+border-bottom:1px solid #17364d;
+}
+.logo{
+display:flex;
+align-items:center;
+gap:12px;
+}
+.symbol{
+font-size:60px;
+font-weight:900;
+font-style:italic;
+color:#168DDF;
+text-shadow:0 0 22px #168DDF66;
+}
+.brand{
+font-size:32px;
+font-weight:900;
+}
+.brand small{
+display:block;
+font-size:12px;
+letter-spacing:6px;
+color:#8ed9ff;
+}
+nav{
+display:flex;
+gap:24px;
+flex-wrap:wrap;
+}
+nav a{
+color:white;
+text-decoration:none;
+font-size:14px;
+}
+nav a:hover{color:#38bdf8}
+.hero{
+min-height:440px;
+padding:80px 6%;
+background:radial-gradient(ellipse at right,#123d62,transparent 65%);
+}
+.hero p{
+color:#8ed9ff;
+line-height:1.8;
+}
+h1{
+font-size:clamp(32px,5vw,60px);
+margin:18px 0;
+}
+button{
+padding:15px 24px;
+border-radius:8px;
+border:1px solid #38bdf8;
+background:#168DDF;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+.secondary{
+background:transparent;
+}
+.actions{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+margin-top:28px;
+}
+.services{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:16px;
+padding:20px 6% 50px;
+}
+.card{
+background:#0d2035;
+border:1px solid #193c55;
+border-radius:14px;
+padding:28px 18px;
+text-align:center;
+}
+.card span{
+font-size:32px;
+color:#38bdf8;
+}
+.card p{
+color:#a0b8ce;
+font-size:14px;
+}
+footer{
+padding:30px;
+text-align:center;
+border-top:1px solid #17364d;
+color:#819ab1;
+font-size:13px;
+}
+@media(max-width:700px){
+header{flex-direction:column;gap:20px}
+nav{justify-content:center;gap:14px}
+.hero{padding:45px 6%;min-height:350px}
+.services{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">
+<div class="symbol">S</div>
+<div class="brand">SADO
+<small>LOJİSTİK</small>
+</div>
+</div>
+<nav>
+<a href="#">Ana Sayfa</a>
+<a href="#hizmetler">Hizmetler</a>
+<a href="#takip">Takip</a>
+<a href="#hizmetler">Çözümler</a>
+<a href="#kurumsal">Kurumsal</a>
+</nav>
+</header>
+
+<section class="hero">
+<p>Akıllı Lojistik, Kesintisiz Operasyon</p>
+<h1>SADO LOJİSTİK<br>Dijital Lojistik Platformu</h1>
+<p>Kargo, taşımacılık ve filo yönetimi tek platformda.<br>
+Hızlı, şeffaf ve kontrol sizde.</p>
+<div class="actions">
+<button onclick="demo()">Gönderi Oluştur</button>
+<button class="secondary" onclick="demo()">Sisteme Giriş</button>
+</div>
+</section>
+
+<section class="services" id="hizmetler">
+<div class="card" id="takip">
+<span>◎</span>
+<h3>Canlı Kargo Takip</h3>
+<p>Anlık konum ve durum</p>
+</div>
+<div class="card">
+<span>▣</span>
+<h3>Filo Yönetimi</h3>
+<p>Araç ve sürücü takibi</p>
+</div>
+<div class="card">
+<span>▥</span>
+<h3>Raporlar</h3>
+<p>Gönderi ve maliyet analizi</p>
+</div>
+<div class="card">
+<span>◇</span>
+<h3>Entegre Çözümler</h3>
+<p>Kurumsal entegrasyon</p>
+</div>
+</section>
+
+<footer id="kurumsal">
+© 2026 SADO LOJİSTİK
+<br><br>
+Geliştirme aşamasındaki demo platform.
+</footer>
+
+<script>
+function demo(){
+alert("Bu özellik geliştirme aşamasındadır.");
+}
+</script>
+
+</body>
+</html>
