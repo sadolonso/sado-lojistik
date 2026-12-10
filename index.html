@@ -3,558 +3,999 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#061321">
 <title>SADO LOJİSTİK | Dijital Lojistik Platformu</title>
 
 <style>
-
-* {
-  box-sizing: border-box;
+:root{
+ --bg:#061321;
+ --panel:#10263b;
+ --blue:#168ddf;
+ --light:#38bdf8;
+ --muted:#a0b8ce;
+ --border:#193c55;
 }
 
-html {
-  scroll-behavior: smooth;
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ background:var(--bg);
+ color:white;
 }
 
-body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background: #061321;
-  color: white;
+header{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:16px 5%;
+ background:#071522;
+ border-bottom:1px solid var(--border);
 }
 
-/* UST MENU */
-
-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 18px 6%;
-  background: rgba(6,19,33,.96);
-  border-bottom: 1px solid #193c55;
+.logo{
+ display:flex;
+ align-items:center;
+ gap:14px;
 }
 
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 14px;
+.symbol{
+ font-size:80px;
+ font-weight:900;
+ font-style:italic;
+ line-height:1.1;
+ padding-right:8px;
+ background:linear-gradient(
+ 145deg,#e0f7ff,#65d5ff 20%,
+ #168ddf 45%,#064578 75%,#39bfff);
+ -webkit-background-clip:text;
+ background-clip:text;
+ -webkit-text-fill-color:transparent;
+ -webkit-text-stroke:.5px #75d5ff;
+ filter:
+ drop-shadow(1px 1px 0 #126cb0)
+ drop-shadow(2px 2px 0 #093c69)
+ drop-shadow(3px 3px 0 #041e38)
+ drop-shadow(0 0 12px #168dff66);
 }
 
-/* 3 BOYUTLU S LOGOSU */
-
-.symbol {
-  font-size: 80px;
-  font-weight: 900;
-  font-style: italic;
-  line-height: 1.1;
-  padding-right: 8px;
-  background: linear-gradient(
-    145deg,
-    #e0f7ff,
-    #65d5ff 20%,
-    #168ddf 45%,
-    #064578 75%,
-    #39bfff
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: .5px #75d5ff;
-  filter:
-    drop-shadow(1px 1px 0 #126cb0)
-    drop-shadow(2px 2px 0 #093c69)
-    drop-shadow(3px 3px 0 #041e38)
-    drop-shadow(0 0 12px #168dff66);
+.brand{
+ font-size:32px;
+ font-weight:900;
+ letter-spacing:1px;
 }
 
-.brand {
-  font-size: 34px;
-  font-weight: 900;
-  letter-spacing: 1px;
+.brand small{
+ display:block;
+ font-size:12px;
+ letter-spacing:7px;
+ color:#8ed9ff;
+ margin-top:5px;
 }
 
-.brand small {
-  display: block;
-  margin-top: 5px;
-  font-size: 12px;
-  letter-spacing: 7px;
-  color: #8ed9ff;
+nav{
+ display:flex;
+ gap:20px;
+ flex-wrap:wrap;
+ align-items:center;
 }
 
-nav {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  flex-wrap: wrap;
+nav a{
+ color:white;
+ text-decoration:none;
+ font-size:14px;
 }
 
-nav a {
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
-  transition: .3s;
+nav a:hover{color:var(--light)}
+
+.hero{
+ min-height:570px;
+ padding:70px 6%;
+ display:flex;
+ align-items:center;
+ background-color:var(--bg);
+ background-image:
+ linear-gradient(90deg,
+ rgba(3,12,23,.95),
+ rgba(3,12,23,.65) 40%,
+ rgba(3,12,23,.08)),
+ url("C7BAC2A9-9163-4A34-A7F5-283DF4366FF6.png");
+ background-size:cover;
+ background-position:center;
+ background-repeat:no-repeat;
 }
 
-nav a:hover,
-nav a.active {
-  color: #38bdf8;
+.hero-content{max-width:700px}
+
+h1{
+ font-size:clamp(32px,5vw,58px);
+ line-height:1.15;
+ margin:18px 0;
+ text-shadow:0 3px 15px #000;
 }
 
-/* KAPAK FOTOGRAFI */
+h2{font-size:26px}
 
-.hero {
-  position: relative;
-  min-height: 580px;
-  display: flex;
-  align-items: center;
-  padding: 80px 6%;
-  background-image:
-    linear-gradient(
-      90deg,
-      rgba(3,12,23,.96) 0%,
-      rgba(3,12,23,.78) 35%,
-      rgba(3,12,23,.15) 100%
-    ),
-    url("C7BAC2A9-9163-4A34-A7F5-283DF4366FF6.png");
-
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  border-bottom: 1px solid #193c55;
+p{
+ color:var(--muted);
+ line-height:1.7;
 }
 
-.hero-content {
-  position: relative;
-  max-width: 720px;
-  animation: appear .8s ease-out;
+.slogan{color:#8ed9ff}
+
+button{
+ border:1px solid var(--light);
+ background:linear-gradient(135deg,#168ddf,#0869b0);
+ color:white;
+ padding:14px 20px;
+ border-radius:9px;
+ font-size:14px;
+ font-weight:bold;
+ cursor:pointer;
+ transition:.2s;
 }
 
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+button:hover{
+ box-shadow:0 0 18px #168ddf44;
 }
 
-.slogan {
-  color: #8ed9ff;
-  font-size: 17px;
-  letter-spacing: .5px;
+.secondary{
+ background:#071522aa;
 }
 
-h1 {
-  font-size: clamp(32px,5vw,60px);
-  line-height: 1.2;
-  margin: 20px 0;
-  text-shadow: 0 4px 20px #000;
+.actions{
+ display:flex;
+ flex-wrap:wrap;
+ gap:12px;
+ margin-top:25px;
 }
 
-.description {
-  color: #d4e7f5;
-  line-height: 1.8;
-  font-size: 17px;
+.section{
+ padding:35px 6%;
+ max-width:1500px;
+ margin:auto;
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 28px;
+.section-title{
+ margin-bottom:25px;
 }
 
-/* BUTONLAR */
-
-button {
-  padding: 15px 24px;
-  border-radius: 8px;
-  border: 1px solid #38bdf8;
-  background: linear-gradient(
-    135deg,#168ddf,#0869b0
-  );
-  color: white;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: .3s;
+.section-title h2{
+ margin-bottom:8px;
 }
 
-button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 0 20px #168ddf55;
+.section-title p{margin:0}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
 }
 
-.secondary {
-  background: rgba(6,19,33,.65);
+.tile{
+ width:100%;
+ background:linear-gradient(145deg,#10263b,#0b1c2d);
+ border:1px solid var(--border);
+ border-radius:14px;
+ padding:25px 14px;
+ text-align:center;
+ color:white;
 }
 
-/* HIZMET KARTLARI */
-
-.services {
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 16px;
-  padding: 35px 6% 50px;
+.tile:hover{
+ border-color:var(--light);
+ transform:translateY(-3px);
 }
 
-.card {
-  background: linear-gradient(
-    145deg,#10263b,#0b1c2d
-  );
-  border: 1px solid #193c55;
-  border-radius: 14px;
-  padding: 28px 18px;
-  text-align: center;
-  transition: .3s;
+.tile svg{
+ width:36px;
+ height:36px;
+ stroke:var(--light);
+ fill:none;
+ stroke-width:1.6;
+ stroke-linecap:round;
+ stroke-linejoin:round;
 }
 
-.card:hover {
-  border-color: #38bdf8;
-  transform: translateY(-5px);
-  box-shadow: 0 0 20px #168ddf22;
+.tile strong{
+ display:block;
+ font-size:17px;
+ margin:14px 0 7px;
 }
 
-.card svg {
-  width: 42px;
-  height: 42px;
-  stroke: #38bdf8;
-  fill: none;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.tile small{
+ display:block;
+ font-size:13px;
+ color:var(--muted);
+ font-weight:normal;
+ line-height:1.5;
 }
 
-.card h3 {
-  font-size: 19px;
-  margin-top: 20px;
+.panel{
+ background:#0b1c2d;
+ border:1px solid var(--border);
+ border-radius:14px;
+ padding:24px;
+ margin-bottom:16px;
 }
 
-.card p {
-  color: #a0b8ce;
-  font-size: 14px;
-  line-height: 1.6;
+input,select,textarea{
+ width:100%;
+ padding:14px;
+ margin:7px 0 16px;
+ border:1px solid #24516e;
+ border-radius:8px;
+ background:#061321;
+ color:white;
+ font:inherit;
+ font-size:16px;
 }
 
-/* KARGO TAKIP */
-
-.tracking {
-  margin: 0 6% 40px;
-  padding: 30px;
-  border: 1px solid #193c55;
-  border-radius: 14px;
-  background: #0b1c2d;
-  text-align: center;
+label{
+ display:block;
+ font-size:14px;
+ color:#b9d8eb;
 }
 
-.tracking p {
-  color: #a0b8ce;
+.notice{
+ background:#102b40;
+ border-left:3px solid var(--light);
+ padding:12px;
+ border-radius:6px;
+ color:#b9d8eb;
+ font-size:13px;
+ line-height:1.6;
 }
 
-.track-form {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 20px;
+.result{
+ margin-top:18px;
+ color:#8ed9ff;
+ line-height:1.7;
+ overflow-wrap:anywhere;
 }
 
-input {
-  width: 100%;
-  max-width: 400px;
-  padding: 15px;
-  border-radius: 8px;
-  border: 1px solid #24516e;
-  background: #061321;
-  color: white;
-  font-size: 16px;
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
 }
 
-#result {
-  color: #8ed9ff;
-  line-height: 1.6;
+.stat{
+ background:#061321;
+ border:1px solid var(--border);
+ border-radius:10px;
+ padding:16px;
 }
 
-/* ALT BOLUM */
-
-footer {
-  padding: 30px;
-  text-align: center;
-  border-top: 1px solid #17364d;
-  color: #819ab1;
-  font-size: 13px;
-  line-height: 1.8;
+.stat b{
+ display:block;
+ color:var(--light);
+ font-size:24px;
+ margin-top:10px;
 }
 
-/* MOBIL UYUMLULUK */
+.stat small{color:var(--muted)}
 
-@media(max-width:700px) {
-
-  header {
-    flex-direction: column;
-    gap: 20px;
-    padding: 20px 4%;
-  }
-
-  nav {
-    justify-content: center;
-    gap: 15px;
-  }
-
-  nav a {
-    font-size: 13px;
-  }
-
-  .hero {
-    min-height: 620px;
-    align-items: flex-end;
-    padding: 30px 6%;
-    background-image:
-      linear-gradient(
-        180deg,
-        rgba(3,12,23,.02),
-        rgba(3,12,23,.05) 25%,
-        rgba(3,12,23,.95) 65%,
-        #061321 100%
-      ),
-      url("C7BAC2A9-9163-4A34-A7F5-283DF4366FF6.png");
-
-    background-size: 100% auto;
-    background-position: center top;
-    background-color: #061321;
-  }
-
-  h1 {
-    font-size: 32px;
-  }
-
-  .description,
-  .slogan {
-    font-size: 15px;
-  }
-
-  .services {
-    grid-template-columns: repeat(2,1fr);
-    gap: 12px;
-  }
-
-  .card {
-    padding: 24px 12px;
-  }
-
-  .card h3 {
-    font-size: 17px;
-  }
-
-  .actions button {
-    flex: 1;
-    padding: 15px 10px;
-  }
-
-  .track-form {
-    flex-direction: column;
-  }
-
-  .tracking {
-    padding: 22px;
-  }
-
+dialog{
+ background:#0b1c2d;
+ color:white;
+ border:1px solid #24516e;
+ border-radius:18px;
+ width:min(92%,620px);
+ max-height:85dvh;
+ padding:24px;
+ overflow:auto;
 }
 
-@media(prefers-reduced-motion:reduce) {
-  * {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
+dialog::backdrop{
+ background:#000b;
+ backdrop-filter:blur(5px);
 }
 
+.modal-header{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+ margin-bottom:20px;
+}
+
+.modal-header h2{margin:0}
+
+.close{
+ background:transparent;
+ padding:8px 13px;
+}
+
+.timeline{
+ border-left:2px solid var(--blue);
+ padding-left:18px;
+ margin:20px 0;
+}
+
+.timeline div{
+ padding:12px 0;
+ border-bottom:1px solid var(--border);
+}
+
+.timeline small{
+ display:block;
+ color:var(--muted);
+ margin-top:5px;
+}
+
+.ai-button{
+ position:fixed;
+ right:18px;
+ bottom:22px;
+ border-radius:30px;
+ z-index:5;
+ box-shadow:0 4px 25px #0008;
+}
+
+.chat-message{
+ background:#10263b;
+ border-radius:12px;
+ padding:14px;
+ margin:10px 0;
+ line-height:1.6;
+ overflow-wrap:anywhere;
+}
+
+footer{
+ border-top:1px solid var(--border);
+ padding:35px 6% 90px;
+ text-align:center;
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.8;
+}
+
+footer a{color:#8ed9ff}
+
+@media(max-width:700px){
+ header{
+ flex-direction:column;
+ gap:18px;
+ padding:18px 4%;
+ }
+
+ nav{
+ justify-content:center;
+ gap:14px;
+ }
+
+ nav a{font-size:13px}
+
+ .hero{
+ min-height:0;
+ padding:calc(56vw + 25px) 6% 35px;
+ background-image:
+ linear-gradient(180deg,
+ transparent 0%,
+ rgba(6,19,33,.05) 25%,
+ #061321 58%),
+ url("C7BAC2A9-9163-4A34-A7F5-283DF4366FF6.png");
+ background-size:100% auto;
+ background-position:top center;
+ }
+
+ .grid{
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+ }
+
+ .tile{padding:20px 10px}
+
+ .tile strong{font-size:15px}
+
+ .stats{grid-template-columns:1fr}
+
+ .actions button{flex:1}
+
+ .section{padding:25px 5%}
+
+ dialog{padding:18px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *{scroll-behavior:auto;transition:none}
+}
 </style>
 </head>
 
 <body>
 
 <header>
-
-  <div class="logo">
-    <div class="symbol">S</div>
-    <div class="brand">
-      SADO
-      <small>LOJİSTİK</small>
-    </div>
+ <div class="logo">
+  <div class="symbol">S</div>
+  <div class="brand">
+   SADO
+   <small>LOJİSTİK</small>
   </div>
+ </div>
 
-  <nav>
-    <a class="active" href="#">Ana Sayfa</a>
-    <a href="#hizmetler">Hizmetler</a>
-    <a href="#takip">Takip</a>
-    <a href="#hizmetler">Çözümler</a>
-    <a href="#kurumsal">Kurumsal</a>
-  </nav>
-
+ <nav>
+  <a href="#">Ana Sayfa</a>
+  <a href="#islemler">Hizmetler</a>
+  <a href="#takip">Takip</a>
+  <a href="#paneller">Paneller</a>
+  <a href="#kurumsal">Kurumsal</a>
+  <a href="#kariyer">Kariyer</a>
+ </nav>
 </header>
 
 <section class="hero">
-
-  <div class="hero-content">
-
-    <p class="slogan">
-      Akıllı Lojistik, Kesintisiz Operasyon
-    </p>
-
-    <h1>
-      SADO LOJİSTİK
-      <br>
-      Dijital Lojistik Platformu
-    </h1>
-
-    <p class="description">
-      Kargo, taşımacılık ve filo yönetimi
-      tek platformda.
-      <br>
-      Hızlı, şeffaf ve kontrol sizde.
-    </p>
-
-    <div class="actions">
-
-      <button onclick="demo()">
-        Gönderi Oluştur
-      </button>
-
-      <button class="secondary" onclick="demo()">
-        Sisteme Giriş
-      </button>
-
-    </div>
-
-  </div>
-
-</section>
-
-<section class="services" id="hizmetler">
-
-  <div class="card">
-    <svg viewBox="0 0 24 24">
-      <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/>
-      <circle cx="12" cy="10" r="3"/>
-    </svg>
-    <h3>Canlı Kargo Takip</h3>
-    <p>Anlık konum ve durum</p>
-  </div>
-
-  <div class="card">
-    <svg viewBox="0 0 24 24">
-      <rect x="2" y="4" width="13" height="13" rx="1"/>
-      <path d="M15 8h4l3 4v5h-7"/>
-      <circle cx="6" cy="18" r="2"/>
-      <circle cx="18" cy="18" r="2"/>
-    </svg>
-    <h3>Filo Yönetimi</h3>
-    <p>Araç ve sürücü takibi</p>
-  </div>
-
-  <div class="card">
-    <svg viewBox="0 0 24 24">
-      <path d="M3 3v18h18"/>
-      <rect x="6" y="13" width="3" height="5"/>
-      <rect x="11" y="8" width="3" height="10"/>
-      <rect x="16" y="4" width="3" height="14"/>
-    </svg>
-    <h3>Raporlar</h3>
-    <p>Gönderi ve maliyet analizi</p>
-  </div>
-
-  <div class="card">
-    <svg viewBox="0 0 24 24">
-      <path d="M12 2l9 5v10l-9 5-9-5V7z"/>
-      <path d="M3 7l9 5 9-5"/>
-      <path d="M12 12v10"/>
-      <path d="M7.5 4.5l9 5"/>
-    </svg>
-    <h3>Entegre Çözümler</h3>
-    <p>Kurumsal entegrasyon</p>
-  </div>
-
-</section>
-
-<section class="tracking" id="takip">
-
-  <h2>Kargom Nerede?</h2>
-
-  <p>
-    Gönderi takip numaranız ile
-    kargonuzu sorgulayın.
+ <div class="hero-content">
+  <p class="slogan">
+   Akıllı Lojistik, Kesintisiz Operasyon
   </p>
 
-  <form class="track-form" onsubmit="track(event)">
+  <h1>
+   SADO LOJİSTİK<br>
+   Dijital Lojistik Platformu
+  </h1>
 
-    <input
-      type="text"
-      id="trackingNumber"
-      aria-label="Kargo takip numarası"
-      placeholder="Takip numaranızı giriniz"
-      required
-    >
+  <p>
+   Kargo, taşımacılık ve filo yönetimi
+   tek platformda.<br>
+   Hızlı, şeffaf ve kontrol sizde.
+  </p>
 
-    <button type="submit">
-      Kargomu Sorgula
-    </button>
-
-  </form>
-
-  <p id="result" aria-live="polite"></p>
-
+  <div class="actions">
+   <button onclick="openPage('shipment')">
+    Gönderi Oluştur
+   </button>
+   <button class="secondary"
+    onclick="openPage('customer')">
+    Müşteri Paneli
+   </button>
+  </div>
+ </div>
 </section>
 
-<footer id="kurumsal">
+<section class="section" id="islemler">
+ <div class="section-title">
+  <h2>Akıllı İşlem Merkezi</h2>
+  <p>Tüm lojistik işlemleriniz tek noktada.</p>
+ </div>
+ <div class="grid" id="serviceGrid"></div>
+</section>
 
-  <strong>SADO LOJİSTİK</strong>
+<section class="section" id="takip">
+ <div class="panel">
+  <h2>Kargom Nerede?</h2>
+  <p>Gönderi takip numaranızı giriniz.</p>
 
-  <br>
+  <form onsubmit="track(event)">
+   <label for="trackingNumber">
+    Takip numarası
+   </label>
 
-  Akıllı Lojistik, Kesintisiz Operasyon
+   <input id="trackingNumber"
+    placeholder="SADO20270001"
+    required>
 
-  <br><br>
+   <button type="submit">
+    Kargomu Sorgula
+   </button>
+  </form>
 
-  © 2026 SADO LOJİSTİK
+  <p class="notice">
+   Demo takip numarası: SADO20270001
+  </p>
 
-  <br>
+  <div id="trackingResult"
+   class="result" aria-live="polite">
+  </div>
+ </div>
+</section>
 
-  Geliştirme aşamasındaki demo platform.
+<section class="section" id="paneller">
+ <div class="section-title">
+  <h2>Dijital Yönetim Merkezi</h2>
+  <p>Müşteri, kurye ve operasyon çözümleri.</p>
+ </div>
 
+ <div class="grid" id="panelGrid"></div>
+
+ <p class="notice">
+  Paneller örnek verilerle çalışan
+  prototiplerdir. Gerçek kullanıcı
+  hesapları henüz aktif değildir.
+ </p>
+</section>
+
+<section class="section" id="kurumsal">
+ <div class="panel">
+  <h2>Kurumsal Vizyonumuz</h2>
+  <p>
+   SADO LOJİSTİK, taşımacılık ve
+   lojistik işlemlerini dijital
+   teknolojilerle tek platformda
+   birleştirmeyi hedefleyen bir projedir.
+  </p>
+  <p>
+   Hedefimiz güvenli, erişilebilir,
+   şeffaf ve verimli lojistik çözümleri
+   geliştirmektir.
+  </p>
+ </div>
+</section>
+
+<section class="section" id="kariyer">
+ <div class="panel">
+  <h2>Kariyer</h2>
+  <p>
+   Geleceğin lojistik ekibinde
+   yerinizi alın.
+  </p>
+  <button onclick="openPage('career')">
+   Kariyer Olanakları
+  </button>
+ </div>
+</section>
+
+<button class="ai-button"
+ onclick="openPage('ai')">
+ SADO AI
+</button>
+
+<footer>
+ <strong>SADO LOJİSTİK</strong><br>
+ Akıllı Lojistik, Kesintisiz Operasyon<br><br>
+ <a href="#islemler">Hizmetler</a> |
+ <a href="#kurumsal">Kurumsal</a> |
+ <a href="#kariyer">Kariyer</a><br><br>
+ © 2026 SADO LOJİSTİK<br>
+ Sürüm 2.0 — Geliştirme ve demo platformu.
 </footer>
+
+<dialog id="modal">
+ <div class="modal-header">
+  <h2 id="modalTitle"></h2>
+  <button class="close"
+   onclick="closePage()"
+   aria-label="Kapat">✕</button>
+ </div>
+ <div id="modalBody"></div>
+</dialog>
 
 <script>
 
-function demo() {
-  alert("Bu özellik geliştirme aşamasındadır.");
+const icons={
+ package:'<path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/>',
+ pin:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+ calc:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h1m6 0h1M8 15h1m6 0h1M8 19h1m6 0h1"/>',
+ truck:'<rect x="2" y="4" width="13" height="13" rx="1"/><path d="M15 8h4l3 4v5h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',
+ file:'<path d="M5 2h10l4 4v16H5zM14 2v5h5M8 12h8M8 16h8"/>',
+ support:'<path d="M3 14v-3a9 9 0 0 1 18 0v5c0 4-3 5-7 5"/><rect x="2" y="11" width="5" height="7" rx="2"/><rect x="17" y="11" width="5" height="7" rx="2"/>',
+ user:'<circle cx="12" cy="7" r="4"/><path d="M3 22v-3a9 9 0 0 1 18 0v3"/>',
+ chart:'<path d="M3 3v18h18"/><rect x="6" y="13" width="3" height="5"/><rect x="11" y="8" width="3" height="10"/><rect x="16" y="4" width="3" height="14"/>',
+ settings:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'
+};
+
+const services=[
+ ['shipment','package','Kargo Gönder','Yeni gönderi oluştur'],
+ ['tracking','pin','Kargo Takip','Gönderinizi sorgulayın'],
+ ['price','calc','Fiyat Hesapla','Tahmini taşıma maliyeti'],
+ ['courier','truck','Kurye Çağır','Adresten teslim alma'],
+ ['quote','file','Teklif Al','Kurumsal taşıma çözümleri'],
+ ['ai','support','Destek','SADO dijital asistanı']
+];
+
+const panels=[
+ ['customer','user','Müşteri Paneli','Gönderi ve faturalar'],
+ ['driver','truck','Kurye Paneli','Teslimat ve görevler'],
+ ['admin','settings','Yönetim Paneli','Operasyon yönetimi'],
+ ['fleet','truck','Filo Yönetimi','Araç ve bakım takibi'],
+ ['finance','chart','Finans ve Raporlar','Gelir ve gider analizi'],
+ ['integration','package','Entegre Çözümler','E-ticaret bağlantıları']
+];
+
+function renderTiles(id,items){
+ document.getElementById(id).innerHTML=
+ items.map(([key,icon,title,desc])=>`
+ <button class="tile" onclick="openPage('${key}')">
+ <svg viewBox="0 0 24 24" aria-hidden="true">
+ ${icons[icon]}
+ </svg>
+ <strong>${title}</strong>
+ <small>${desc}</small>
+ </button>`).join('');
 }
 
-function track(event) {
+renderTiles('serviceGrid',services);
+renderTiles('panelGrid',panels);
 
-  event.preventDefault();
+const modal=document.getElementById('modal');
 
-  const number = document
-    .getElementById("trackingNumber")
-    .value.trim();
+function closePage(){
+ modal.close();
+}
 
-  const result = document
-    .getElementById("result");
+function show(title,content){
+ document.getElementById('modalTitle').textContent=title;
+ document.getElementById('modalBody').innerHTML=content;
+ if(!modal.open)modal.showModal();
+}
 
-  if (!number) {
-    result.textContent =
-      "Lütfen takip numaranızı giriniz.";
-    return;
-  }
+const demoNotice=`
+ <p class="notice">
+ Demo ekranıdır. Gerçek işlem,
+ ödeme veya kayıt yapılmaz.
+ </p>`;
 
-  result.textContent =
-    "Kargo takip sistemi henüz aktif değildir. Bu ekran demo amaçlıdır.";
+function stats(items){
+ return '<div class="stats">'+
+ items.map(([label,value])=>`
+ <div class="stat">
+ <small>${label}</small>
+ <b>${value}</b>
+ </div>`).join('')+'</div>';
+}
 
+function openPage(page){
+
+ if(page==='tracking'){
+  closePage();
+  document.getElementById('takip')
+  .scrollIntoView({behavior:'smooth'});
+  return;
+ }
+
+ if(page==='shipment'){
+  show('Gönderi Oluştur',demoNotice+`
+  <form onsubmit="shipment(event)">
+   <label>Gönderici şehir
+   <input id="origin" required
+    placeholder="Örnek: Diyarbakır"></label>
+   <label>Alıcı şehir
+   <input id="destination" required
+    placeholder="Örnek: İstanbul"></label>
+   <label>Paket ağırlığı (kg)
+   <input id="weight" type="number"
+    min="0.1" max="1000" step="0.1"
+    required></label>
+   <button>Demo Gönderi Oluştur</button>
+  </form>
+  <div id="shipmentResult" class="result"></div>`);
+ }
+
+ if(page==='price'){
+  show('Fiyat Hesapla',`
+  <p class="notice">
+   Örnek hesaplama tarifesi:
+   60 TL başlangıç + ücretlendirilen
+   kg/desi başına 15 TL.
+   Gerçek taşıma tarifesi değildir.
+  </p>
+  <form onsubmit="calculate(event)">
+   <label>Ağırlık (kg)
+   <input id="kg" type="number"
+    min=".1" max="1000" step=".1" required></label>
+   <label>En (cm)
+   <input id="width" type="number"
+    min="1" max="1000" required></label>
+   <label>Boy (cm)
+   <input id="length" type="number"
+    min="1" max="1000" required></label>
+   <label>Yükseklik (cm)
+   <input id="height" type="number"
+    min="1" max="1000" required></label>
+   <button>Hesapla</button>
+  </form>
+  <div id="priceResult" class="result"></div>`);
+ }
+
+ if(page==='courier'){
+  show('Kurye Çağır',demoNotice+`
+  <form onsubmit="demoForm(event)">
+   <label>Şehir
+   <input required placeholder="Örnek şehir"></label>
+   <label>Paket sayısı
+   <input type="number" min="1" required></label>
+   <label>Teslim alma tarihi
+   <input type="date" required></label>
+   <button>Demo Talep Oluştur</button>
+  </form>
+  <div id="formResult" class="result"></div>`);
+ }
+
+ if(page==='quote'){
+  show('Kurumsal Teklif Al',demoNotice+`
+  <form onsubmit="demoForm(event)">
+   <label>Taşıma türü
+   <select>
+    <option>Yurt içi taşımacılık</option>
+    <option>Kargo dağıtımı</option>
+    <option>Kurumsal lojistik</option>
+    <option>Uluslararası taşımacılık</option>
+   </select></label>
+   <label>Aylık tahmini gönderi sayısı
+   <input type="number" min="1" required></label>
+   <button>Demo Teklif Talebi</button>
+  </form>
+  <div id="formResult" class="result"></div>`);
+ }
+
+ if(page==='customer'){
+  show('Müşteri Paneli',demoNotice+
+  stats([
+   ['Toplam gönderi','12'],
+   ['Yoldaki kargo','3'],
+   ['Teslim edilen','9']
+  ])+`
+  <div class="panel" style="margin-top:16px">
+   <h3>Gönderilerim</h3>
+   <p>SADO20270001 — Yolda</p>
+   <button onclick="openPage('tracking')">
+    Kargomu Takip Et
+   </button>
+  </div>
+  <button onclick="openPage('shipment')">
+   Yeni Gönderi
+  </button>
+  <button class="secondary"
+   onclick="openPage('invoice')">
+   Faturalarım
+  </button>`);
+ }
+
+ if(page==='invoice'){
+  show('Faturalarım',demoNotice+`
+  <p>Gerçek fatura kaydı bulunmuyor.</p>
+  <button onclick="openPage('customer')">
+   Müşteri Paneline Dön
+  </button>`);
+ }
+
+ if(page==='driver'){
+  show('Kurye ve Şoför Paneli',demoNotice+
+  stats([
+   ['Günlük görev','25'],
+   ['Tamamlanan','18'],
+   ['Bekleyen','7']
+  ])+`
+  <div class="panel" style="margin-top:16px">
+   <h3>Örnek Teslimat Görevi</h3>
+   <p>Gönderi: SADO20270001</p>
+   <p>Durum: Dağıtım bekliyor</p>
+   <button onclick="completeDelivery(this)">
+    Demo Teslimatı Tamamla
+   </button>
+  </div>`);
+ }
+
+ if(page==='admin'){
+  show('Yönetim Paneli — Demo',demoNotice+
+  stats([
+   ['Örnek gönderi','128'],
+   ['Örnek araç','5'],
+   ['Örnek personel','8']
+  ])+`
+  <h3>Operasyon Modülleri</h3>
+  <div class="actions">
+   <button onclick="openPage('fleet')">
+    Filo Yönetimi
+   </button>
+   <button onclick="openPage('finance')">
+    Finans Yönetimi
+   </button>
+   <button onclick="openPage('driver')">
+    Kurye Yönetimi
+   </button>
+   <button onclick="openPage('customer')">
+    Müşteri Yönetimi
+   </button>
+  </div>
+  <p>Gerçek yönetici girişi ve yetkilendirme
+  henüz kurulmamıştır.</p>`);
+ }
+
+ if(page==='fleet'){
+  show('Filo Yönetimi',demoNotice+
+  stats([
+   ['Örnek filo','5'],
+   ['Aktif araç','4'],
+   ['Bakımda','1']
+  ])+`
+  <h3>Örnek Araçlar</h3>
+  <p>SADO-001 — Panelvan — Aktif</p>
+  <p>SADO-002 — Panelvan — Aktif</p>
+  <p>SADO-003 — Kamyonet — Bakımda</p>`);
+ }
+
+ if(page==='finance'){
+  show('Finans ve Raporlar',demoNotice+
+  stats([
+   ['Örnek gelir','85.000 TL'],
+   ['Örnek gider','32.000 TL'],
+   ['Örnek fark','53.000 TL']
+  ])+`
+  <h3>Kârlılık Hesaplayıcı</h3>
+  <form onsubmit="finance(event)">
+   <label>Gelir (TL)
+   <input id="income" type="number"
+    min="0" required></label>
+   <label>Gider (TL)
+   <input id="expense" type="number"
+    min="0" required></label>
+   <button>Hesapla</button>
+  </form>
+  <div id="financeResult" class="result"></div>`);
+ }
+
+ if(page==='integration'){
+  show('Entegre Çözümler',demoNotice+`
+  <h3>Planlanan Entegrasyonlar</h3>
+  <p>E-ticaret sipariş yönetimi</p>
+  <p>Barkod ve QR kod sistemi</p>
+  <p>Otomatik kargo etiketi</p>
+  <p>Fatura ve ödeme altyapısı</p>
+  <p>Henüz harici sistemlere bağlantı yoktur.</p>`);
+ }
+
+ if(page==='career'){
+  show('SADO Kariyer',demoNotice+`
+  <h3>Planlanan Çalışma Alanları</h3>
+  <p>Araçlı kurye</p>
+  <p>Dağıtım şoförü</p>
+  <p>Depo personeli</p>
+  <p>Lojistik operasyon personeli</p>
+  <p>Şu anda aktif iş ilanı veya
+  gerçek başvuru kabulü bulunmamaktadır.</p>`);
+ }
+
+ if(page==='ai'){
+  show('SADO AI',`
+  <p class="notice">
+   Hazır yanıtlı demo asistan.
+   Henüz gerçek yapay zekâya bağlı değildir.
+  </p>
+  <div id="chat" aria-live="polite">
+   <div class="chat-message">
+    Merhaba! Ben SADO dijital asistanı.
+    Kargo takibi, fiyat hesaplama veya
+    kurye işlemleri hakkında sorabilirsiniz.
+   </div>
+  </div>
+  <form onsubmit="chatSend(event)">
+   <label for="message">Mesajınız</label>
+   <input id="message"
+    placeholder="Size nasıl yardımcı olabiliriz?"
+    required maxlength="300">
+   <button>Gönder</button>
+  </form>`);
+ }
+}
+
+function track(event){
+ event.preventDefault();
+ const number=document.getElementById(
+ 'trackingNumber').value.trim().toUpperCase();
+
+ const result=document.getElementById(
+ 'trackingResult');
+
+ if(number==='SADO20270001'){
+  result.innerHTML=`
+  <p class="notice">Örnek gönderi bilgileri</p>
+  <h3>Gönderiniz Yolda</h3>
+  <p>Diyarbakır → İstanbul</p>
+  <div class="timeline">
+   <div>✓ Gönderi teslim alındı
+    <small>Tamamlandı</small></div>
+   <div>✓ Transfer merkezine ulaştı
+    <small>Tamamlandı</small></div>
+   <div>● Taşıma aşamasında
+    <small>Örnek mevcut durum</small></div>
+   <div>○ Dağıtıma çıkarılacak</div>
+   <div>○ Teslim edilecek</div>
+  </div>`;
+ }else{
+  result.textContent=
+  'Demo gönderi bulunamadı. SADO20270001 numarasını deneyin.';
+ }
+}
+
+function shipment(event){
+ event.preventDefault();
+ const origin=document.getElementById('origin').value;
+ const destination=document.getElementById('destination').value;
+ document.getElementById('shipmentResult').textContent=
+ 'Örnek gönderi: '+origin+' → '+destination+
+ '. Bu işlem sisteme kaydedilmedi.';
+}
+
+function calculate(event){
+ event.preventDefault();
+
+ const kg=Number(document.getElementById('kg').value);
+ const w=Number(document.getElementById('width').value);
+ const l=Number(document.getElementById('length').value);
+ const h=Number(document.getElementById('height').value);
+
+ const desi=w*l*h/3000;
+ const unit=Math.ceil(Math.max(kg,desi));
+ const total=60+unit*15;
+
+ document.getElementById('priceResult').textContent=
+ 'Desi: '+desi.toFixed(2)+
+ ' | Ücretlendirilen birim: '+unit+
+ ' | Örnek fiyat: '+money(total);
+}
+
+function money(value){
+ return value.toLocaleString('tr-TR',{
+ style:'currency',currency:'TRY'
+ });
+}
+
+function finance(event){
+ event.preventDefault();
+
+ const income=Number(document.getElementById('income').value);
+ const expense=Number(document.getElementById('expense').value);
+
+ document.getElementById('financeResult').textContent=
+ 'Gelir - gider farkı: '+money(income-expense);
+}
+
+function demoForm(event){
+ event.preventDefault();
+ document.getElementById('formResult').textContent=
+ 'Demo talep hazırlandı. Gerçek talep gönderilmedi.';
+}
+
+function completeDelivery(button){
+ button.textContent='Demo teslimat tamamlandı';
+ button.disabled=true;
+}
+
+function chatSend(event){
+ event.preventDefault();
+
+ const input=document.getElementById('message');
+ const message=input.value.trim();
+
+ if(!message)return;
+
+ const text=message.toLocaleLowerCase('tr-TR');
+ let answer;
+
+ if(text.includes('fiyat')||text.includes('ücret')){
+  answer='İşlem merkezindeki Fiyat Hesapla bölümünden örnek taşıma ücretini hesaplayabilirsiniz.';
+ }else if(text.includes('takip')||text.includes('nerede')){
+  answer='Kargo Takip bölümüne SADO20270001 demo numarasını girerek örnek gönderiyi inceleyebilirsiniz.';
+ }else if(text.includes('kurye')){
+  answer='Kurye Çağır bölümünden örnek teslim alma talebi oluşturabilirsiniz.';
+ }else if(text.includes('iş')||text.includes('kariyer')){
+  answer='Kariyer bölümünde planlanan çalışma alanlarını inceleyebilirsiniz.';
+ }else{
+  answer='Şimdilik kargo takibi, fiyat hesaplama, kurye ve kariyer konularında hazır yanıtlar verebiliyorum.';
+ }
+
+ const chat=document.getElementById('chat');
+
+ const userMessage=document.createElement('div');
+ userMessage.className='chat-message';
+ userMessage.textContent='Siz: '+message;
+ chat.appendChild(userMessage);
+
+ const reply=document.createElement('div');
+ reply.className='chat-message';
+ reply.textContent='SADO AI: '+answer;
+ chat.appendChild(reply);
+
+ input.value='';
+ reply.scrollIntoView({block:'nearest'});
 }
 
 </script>
-
 </body>
 </html>
