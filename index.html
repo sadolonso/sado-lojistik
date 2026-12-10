@@ -4,184 +4,409 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061321">
 <title>SADO LOJİSTİK | Dijital Lojistik Platformu</title>
+
 <style>
-*{box-sizing:border-box}
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:#061321;
-color:white;
+
+* {
+  box-sizing: border-box;
 }
-header{
-display:flex;
-align-items:center;
-justify-content:space-between;
-padding:24px 6%;
-border-bottom:1px solid #17364d;
+
+html {
+  scroll-behavior: smooth;
 }
-.logo{
-display:flex;
-align-items:center;
-gap:12px;
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #061321;
+  color: #ffffff;
 }
-.symbol{
-font-size:60px;
-font-weight:900;
-font-style:italic;
-color:#168DDF;
-text-shadow:0 0 22px #168DDF66;
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 6%;
+  border-bottom: 1px solid #17364d;
+  background: #071522;
 }
-.brand{
-font-size:32px;
-font-weight:900;
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
-.brand small{
-display:block;
-font-size:12px;
-letter-spacing:6px;
-color:#8ed9ff;
+
+/* 3 BOYUTLU METALIK LOGO */
+
+.symbol {
+  font-size: 80px;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1.1;
+  padding-right: 8px;
+  color: #168ddf;
+  background: linear-gradient(
+    145deg,
+    #e0f7ff 0%,
+    #65d5ff 20%,
+    #168ddf 45%,
+    #064578 75%,
+    #39bfff 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 0.5px #75d5ff;
+  filter:
+    drop-shadow(1px 1px 0 #126cb0)
+    drop-shadow(2px 2px 0 #093c69)
+    drop-shadow(3px 3px 0 #041e38)
+    drop-shadow(0 0 12px #168dff66);
+  transition: transform 0.3s ease;
 }
-nav{
-display:flex;
-gap:24px;
-flex-wrap:wrap;
+
+.symbol:hover {
+  transform: scale(1.08);
 }
-nav a{
-color:white;
-text-decoration:none;
-font-size:14px;
+
+.brand {
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 1px;
 }
-nav a:hover{color:#38bdf8}
-.hero{
-min-height:440px;
-padding:80px 6%;
-background:radial-gradient(ellipse at right,#123d62,transparent 65%);
+
+.brand small {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  letter-spacing: 7px;
+  color: #8ed9ff;
 }
-.hero p{
-color:#8ed9ff;
-line-height:1.8;
+
+/* MENU */
+
+nav {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
 }
-h1{
-font-size:clamp(32px,5vw,60px);
-margin:18px 0;
+
+nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s;
 }
-button{
-padding:15px 24px;
-border-radius:8px;
-border:1px solid #38bdf8;
-background:#168DDF;
-color:white;
-font-weight:bold;
-cursor:pointer;
+
+nav a:hover {
+  color: #38bdf8;
 }
-.secondary{
-background:transparent;
+
+nav a.active {
+  color: #38bdf8;
 }
-.actions{
-display:flex;
-gap:12px;
-flex-wrap:wrap;
-margin-top:28px;
+
+/* ANA SAYFA */
+
+.hero {
+  min-height: 440px;
+  padding: 80px 6%;
+  background:
+    radial-gradient(
+      ellipse at right,
+      #123d62,
+      transparent 65%
+    );
 }
-.services{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:16px;
-padding:20px 6% 50px;
+
+.hero p {
+  color: #8ed9ff;
+  line-height: 1.8;
+  font-size: 17px;
 }
-.card{
-background:#0d2035;
-border:1px solid #193c55;
-border-radius:14px;
-padding:28px 18px;
-text-align:center;
+
+h1 {
+  font-size: clamp(32px, 5vw, 60px);
+  margin: 18px 0;
+  line-height: 1.2;
 }
-.card span{
-font-size:32px;
-color:#38bdf8;
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
 }
-.card p{
-color:#a0b8ce;
-font-size:14px;
+
+button {
+  padding: 15px 24px;
+  border-radius: 8px;
+  border: 1px solid #38bdf8;
+  background: linear-gradient(
+    135deg,
+    #168ddf,
+    #0869b0
+  );
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
 }
-footer{
-padding:30px;
-text-align:center;
-border-top:1px solid #17364d;
-color:#819ab1;
-font-size:13px;
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 20px #168ddf55;
 }
-@media(max-width:700px){
-header{flex-direction:column;gap:20px}
-nav{justify-content:center;gap:14px}
-.hero{padding:45px 6%;min-height:350px}
-.services{grid-template-columns:repeat(2,1fr)}
+
+.secondary {
+  background: transparent;
 }
+
+/* HIZMET KARTLARI */
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding: 20px 6% 50px;
+}
+
+.card {
+  background: linear-gradient(
+    145deg,
+    #10263b,
+    #0b1c2d
+  );
+  border: 1px solid #193c55;
+  border-radius: 14px;
+  padding: 28px 18px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  border-color: #38bdf8;
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px #168ddf22;
+}
+
+.card svg {
+  width: 42px;
+  height: 42px;
+  stroke: #38bdf8;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.card h3 {
+  font-size: 19px;
+  margin-top: 20px;
+}
+
+.card p {
+  color: #a0b8ce;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ALT BOLUM */
+
+footer {
+  padding: 30px;
+  text-align: center;
+  border-top: 1px solid #17364d;
+  color: #819ab1;
+  font-size: 13px;
+}
+
+/* MOBIL UYUMLULUK */
+
+@media (max-width: 700px) {
+
+  header {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px 4%;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 15px;
+  }
+
+  nav a {
+    font-size: 13px;
+  }
+
+  .hero {
+    padding: 45px 6%;
+    min-height: 350px;
+  }
+
+  .hero p {
+    font-size: 15px;
+  }
+
+  .services {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .card {
+    padding: 24px 12px;
+  }
+
+  .card h3 {
+    font-size: 17px;
+  }
+
+  .actions button {
+    flex: 1;
+    padding: 15px 10px;
+  }
+
+}
+
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="logo">
-<div class="symbol">S</div>
-<div class="brand">SADO
-<small>LOJİSTİK</small>
-</div>
-</div>
-<nav>
-<a href="#">Ana Sayfa</a>
-<a href="#hizmetler">Hizmetler</a>
-<a href="#takip">Takip</a>
-<a href="#hizmetler">Çözümler</a>
-<a href="#kurumsal">Kurumsal</a>
-</nav>
+
+  <div class="logo">
+    <div class="symbol">S</div>
+
+    <div class="brand">
+      SADO
+      <small>LOJİSTİK</small>
+    </div>
+  </div>
+
+  <nav>
+    <a class="active" href="#">Ana Sayfa</a>
+    <a href="#hizmetler">Hizmetler</a>
+    <a href="#takip">Takip</a>
+    <a href="#hizmetler">Çözümler</a>
+    <a href="#kurumsal">Kurumsal</a>
+  </nav>
+
 </header>
 
 <section class="hero">
-<p>Akıllı Lojistik, Kesintisiz Operasyon</p>
-<h1>SADO LOJİSTİK<br>Dijital Lojistik Platformu</h1>
-<p>Kargo, taşımacılık ve filo yönetimi tek platformda.<br>
-Hızlı, şeffaf ve kontrol sizde.</p>
-<div class="actions">
-<button onclick="demo()">Gönderi Oluştur</button>
-<button class="secondary" onclick="demo()">Sisteme Giriş</button>
-</div>
+
+  <p>Akıllı Lojistik, Kesintisiz Operasyon</p>
+
+  <h1>
+    SADO LOJİSTİK
+    <br>
+    Dijital Lojistik Platformu
+  </h1>
+
+  <p>
+    Kargo, taşımacılık ve filo yönetimi tek platformda.
+    <br>
+    Hızlı, şeffaf ve kontrol sizde.
+  </p>
+
+  <div class="actions">
+
+    <button onclick="demo()">
+      Gönderi Oluştur
+    </button>
+
+    <button class="secondary" onclick="demo()">
+      Sisteme Giriş
+    </button>
+
+  </div>
+
 </section>
 
 <section class="services" id="hizmetler">
-<div class="card" id="takip">
-<span>◎</span>
-<h3>Canlı Kargo Takip</h3>
-<p>Anlık konum ve durum</p>
-</div>
-<div class="card">
-<span>▣</span>
-<h3>Filo Yönetimi</h3>
-<p>Araç ve sürücü takibi</p>
-</div>
-<div class="card">
-<span>▥</span>
-<h3>Raporlar</h3>
-<p>Gönderi ve maliyet analizi</p>
-</div>
-<div class="card">
-<span>◇</span>
-<h3>Entegre Çözümler</h3>
-<p>Kurumsal entegrasyon</p>
-</div>
+
+  <div class="card" id="takip">
+
+    <svg viewBox="0 0 24 24">
+      <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/>
+      <circle cx="12" cy="10" r="3"/>
+    </svg>
+
+    <h3>Canlı Kargo Takip</h3>
+    <p>Anlık konum ve durum</p>
+
+  </div>
+
+  <div class="card">
+
+    <svg viewBox="0 0 24 24">
+      <rect x="2" y="4" width="13" height="13" rx="1"/>
+      <path d="M15 8h4l3 4v5h-7"/>
+      <circle cx="6" cy="18" r="2"/>
+      <circle cx="18" cy="18" r="2"/>
+    </svg>
+
+    <h3>Filo Yönetimi</h3>
+    <p>Araç ve sürücü takibi</p>
+
+  </div>
+
+  <div class="card">
+
+    <svg viewBox="0 0 24 24">
+      <path d="M3 3v18h18"/>
+      <rect x="6" y="13" width="3" height="5"/>
+      <rect x="11" y="8" width="3" height="10"/>
+      <rect x="16" y="4" width="3" height="14"/>
+    </svg>
+
+    <h3>Raporlar</h3>
+    <p>Gönderi ve maliyet analizi</p>
+
+  </div>
+
+  <div class="card">
+
+    <svg viewBox="0 0 24 24">
+      <path d="M12 2l9 5v10l-9 5-9-5V7z"/>
+      <path d="M3 7l9 5 9-5"/>
+      <path d="M12 12v10"/>
+      <path d="M7.5 4.5l9 5"/>
+    </svg>
+
+    <h3>Entegre Çözümler</h3>
+    <p>Kurumsal entegrasyon</p>
+
+  </div>
+
 </section>
 
 <footer id="kurumsal">
-© 2026 SADO LOJİSTİK
-<br><br>
-Geliştirme aşamasındaki demo platform.
+
+  © 2026 SADO LOJİSTİK
+
+  <br><br>
+
+  Akıllı Lojistik, Kesintisiz Operasyon
+
+  <br><br>
+
+  Geliştirme aşamasındaki demo platform.
+
 </footer>
 
 <script>
-function demo(){
-alert("Bu özellik geliştirme aşamasındadır.");
+
+function demo() {
+  alert("Bu özellik geliştirme aşamasındadır.");
 }
+
 </script>
 
 </body>
